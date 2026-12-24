@@ -1,0 +1,89 @@
+﻿@page "/V3"
+<title>Memory Game</title>
+<div class="upper">
+    <img src="@src[0]" alt="Sympsons1" @onclick="(() => Pic_Click(0))">
+    <img src="@src[1]" alt="Sympsons2" @onclick="(() => Pic_Click(1))">
+    <img src="@src[2]" alt="Sympsons3" @onclick="(() => Pic_Click(2))">
+    <img src="@src[3]" alt="Sympsons4" @onclick="(() => Pic_Click(3))">
+</div>
+<hr />
+<div class="lower">
+    <img src="@src[4]" alt="Sympsons5" @onclick="(() => Pic_Click(4))">
+    <img src="@src[5]" alt="Sympsons6" @onclick="(() => Pic_Click(5))">
+    <img src="@src[6]" alt="Sympsons7" @onclick="(() => Pic_Click(6))">
+    <img src="@src[7]" alt="Sympsons8" @onclick="(() => Pic_Click(7))">
+</div>
+@code {
+
+    private string back = "images/backpic1.jpg";
+
+    private string[] pics = new string[8];
+    private string[] src = new string[8];
+    private bool isFirst = true;
+    private int prevCard;
+
+    public void SetSrcs()//עם תחילת המשחק, כולם מציגים את "גב" הקלף
+    {
+        for (int i = 0; i < src.Length; i++)
+            src[i] = back;
+    }
+
+    public void SetPics()//מערך התמונות
+    {
+        pics[0] = "images/sympson1big.jpg";
+        pics[1] = "images/sympson1big.jpg";
+        pics[2] = "images/sympson2big.jpg";
+        pics[3] = "images/sympson2big.jpg";
+        pics[4] = "images/sympson3big.jpg";
+        pics[5] = "images/sympson3big.jpg";
+        pics[6] = "images/sympson4big.jpg";
+        pics[7] = "images/sympson4big.jpg";
+    }
+
+    protected override void OnInitialized()//הפעלת הפעולות בפעולת האתחול של הטופס
+    {
+        SetSrcs();
+        SetPics();
+    }
+
+
+    public void Pic_Click(int k)
+    {
+        if (src[k] == back)//עדכון הבדיקה האם התמונה הפוכה
+        {
+            if (isFirst)
+                prevCard = k;
+
+            src[k] = pics[k];
+
+
+            if (!isFirst)
+                Task.Run(() => Flip(prevCard, k));
+
+            isFirst = !isFirst;
+        }
+
+
+    }
+
+    public void FlipBack(int k)
+    {
+        //הופכת את הקלף המתאים לקיי
+        src[k] = back;
+
+    }
+    public async void Flip(int k1, int k2)
+    {
+        Thread.Sleep(1000);//משעה למשך 1000 מילי שניות
+
+        if (src[k1] != src[k2])
+        {
+            FlipBack(k1); //srcs[k1 - 1] = back;
+            FlipBack(k2); //srcs[k2 - 1] = back;
+        }
+
+        await InvokeAsync(StateHasChanged);//html-טוען מחדש את החלק של
+
+    }
+}
+

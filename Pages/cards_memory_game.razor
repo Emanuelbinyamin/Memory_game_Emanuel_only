@@ -1,0 +1,171 @@
+﻿@page "/"
+@inject IJSRuntime JSRuntime
+<title>Memory Game</title>
+
+<h1 class="header @yorx">How are you Gonne solve it right now? 🤔@countCard / @alloptoin</h1>
+<h1 class="header2 @winMsg">Winner</h1>
+<h1 class="header2 @loseMsg">Losserrr!</h1>
+
+
+<div class="main @yorx">
+@for (int i = 0; i < pics.Length; i++)
+{
+    int k = i;//חובה , אחרת תמיד יועבר הערך האחרון של משתנה הלולאה לפעולה
+    
+        <div class="gallery">
+                <img src="@src[k]" alt="sympson" @onclick="(()=> Pic_Click(k))">
+        </div> 
+}
+</div><!--the main class-->
+
+
+
+<div class="center">
+    <div class="divtoinfotmationpage3 @xory">
+    <h2>Do you wanne Kepp playing?!</h2>
+        <h2 >  -- <b>SURE!</b> --</h2>
+
+        <p>Pick your level</p>
+        <a class="thelinktoinformationpage3" href="/V4eazy">Easy</a><br />
+        <a class="thelinktoinformationpage3" href="/V4hard">Hard</a><br />
+        <a class="thelinktoinformationpage3" href="/V4extreme">Exterme!</a>
+</div>
+</div>
+
+
+    <h2 class="footer"> Sympsons Cards!</h2>
+
+
+
+
+@code{
+
+    private string back = "images/backpic1.jpg";
+    private string[] pics = new string[12];
+    private string[] src = new string[12];
+    private bool isFirst = true;
+    private int prevCard;
+    private int countDualRightCard=0;
+    private int countCard=0;//בודק כמה פעמים ניסה, ומציב הגבלת ניסיונות בהתמה
+    private int alloptoin;
+    private string xory;//
+    private string yorx;//
+    private string loseMsg;//
+    private string winMsg;//
+   
+    public void SetSrcs()//עם תחילת המשחק, כולם מציגים את "גב" הקלף
+    {
+
+        for (int i = 0; i < src.Length; i++)
+            src[i] = back;
+    }
+    public void SetPics()//מערך התמונות
+    {
+
+        pics[0] = "images/sympson1big.jpg";
+        pics[1] = "images/sympson1big.jpg";
+        pics[2] = "images/sympson2big.jpg";
+        pics[3] = "images/sympson2big.jpg";
+        pics[4] = "images/sympson3big.jpg";
+        pics[5] = "images/sympson3big.jpg";
+        pics[6] = "images/sympson4big.jpg";
+        pics[7] = "images/sympson4big.jpg";
+        pics[8] = "images/sympson5big.jpg";
+        pics[9] = "images/sympson5big.jpg";
+        pics[10] = "images/sympson6big.jpg";
+        pics[11] = "images/sympson6big.jpg";
+
+        Random rnd = new Random();
+        for (int i = 0; i < pics.Length; i++)
+            Swap(i, rnd.Next(pics.Length));//מפעיל את פעולת הערבוב
+    }
+    private void Swap(int i, int j)
+    {
+        //מחליפה ערכים בין שני מקומות במערך התמונות
+
+        string temp = pics[i];
+        pics[i] = pics[j];
+        pics[j] = temp;
+    }
+
+
+
+    protected override void OnInitialized()//הפעלת הפעולות בפעולת האתחול של הטופס
+    {
+
+
+        SetSrcs();
+        SetPics();    
+    }
+
+
+    public void Pic_Click(int k)
+    {
+
+        if (src[k] == back)//עדכון הבדיקה האם התמונה הפוכה
+        {
+            if (isFirst)
+                prevCard = k;
+
+            src[k] = pics[k];
+
+            if (!isFirst){
+                Task.Run(() => Flip(prevCard, k));//הופכת רק אם לא זהים, כך שאם זהים ישאר פתוח
+
+            }
+            isFirst = !isFirst;
+            alloptoin = 2 * pics.Length; 
+            countCard++;
+
+
+        }
+    }
+
+    public void FlipBack(int k)
+    {
+        //הופכת את הקלף המתאים לקיי
+        src[k] = back;
+
+    }
+    public async void Flip(int k1, int k2)
+    {
+        Thread.Sleep(700);//משעה למשך 1000 מילי שניות כי אם לא אז בכלל לא יראה את התמונה השנייה
+
+        if (src[k1] != src[k2])
+        {
+            FlipBack(k1); //srcs[k1] = back;
+            FlipBack(k2); //srcs[k2] = back;
+
+        }
+        else
+        {
+            countDualRightCard++;
+        }
+
+        if (countCard >= alloptoin)
+        {
+            Thread.Sleep(100);//משעה למשך 1000 מילי שניות כי אם לא אז בכלל לא יראה את התמונה השנייה
+            if (countDualRightCard != (src.Length) / 2)
+            {  
+                //looser.
+                xory = " NOPClickeAboutme";//רואים את זה
+                yorx = " NOPClicked";// לא רואים את זה
+                loseMsg = " NOPClickeAboutme2";//רואים את זה
+
+            }
+
+        }
+
+        if(countDualRightCard==(src.Length)/2)
+        {
+            //winner
+            xory = " NOPClickeAboutme";//רואים את זה
+            yorx = " NOPClicked";// לא רואים את זה
+            winMsg = "NOPClickeAboutme2";
+            
+        }
+
+       await InvokeAsync(StateHasChanged);//html-טוען מחדש את החלק של
+        
+    }
+}

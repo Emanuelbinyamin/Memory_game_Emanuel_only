@@ -1,0 +1,87 @@
+﻿@page "/V1"
+
+<div class="upper">
+    <img src="@src1" alt="Sympsons1" @onclick=Pic1_Click>
+    <img src="@src2" alt="Sympsons2" @onclick=Pic2_Click>
+    <img src="@src3" alt="Sympsons3" @onclick=Pic3_Click>
+    <img src="@src4" alt="Sympsons4" @onclick=Pic4_Click>
+</div>
+<hr />
+<div class="lower">
+    <img src="@src5" alt="Sympsons5" @onclick=Pic5_Click>
+    <img src="@src6" alt="Sympsons6" @onclick=Pic6_Click>
+    <img src="@src7" alt="Sympsons7" @onclick=Pic7_Click>
+    <img src="@src8" alt="Sympsons8" @onclick=Pic8_Click>
+</div>
+@code {
+
+    private string back = "images/backpic1.jpg";
+    private string pic1 = "images/sympson1big.jpg";
+    private string pic2 = "images/sympson2big.jpg";
+    private string pic3 = "images/sympson4big.jpg";
+    private string pic4 = "images/sympson5big.jpg";
+    private string pic5 = "images/sympson1big.jpg";
+    private string pic6 = "images/sympson2big.jpg";
+    private string pic7 = "images/sympson4big.jpg";
+    private string pic8 = "images/sympson5big.jpg";
+
+    private string src1;
+    private string src2;
+    private string src3;
+    private string src4;
+    private string src5;
+    private string src6;
+    private string src7;
+    private string src8;
+    protected override void OnInitialized()
+    {
+        src1 = back;
+        src2 = back;
+        src3 = back;
+        src4 = back;
+        src5 = back;
+        src6 = back;
+        src7 = back;
+        src8 = back;
+    }
+    public void Pic1_Click()
+    {
+        if (src1 == back) src1 = pic1;
+        else src1 = back;
+    }
+    public void Pic2_Click()
+    {
+        if (src2 == back) src2 = pic2;
+        else src2 = back;
+    }
+    public void Pic3_Click()
+    {
+        if (src3 == back) src3 = pic3;
+        else src3 = back;
+    }
+    public void Pic4_Click()
+    {
+        if (src4 == back) src4 = pic4;
+        else src4 = back;
+    }
+    public void Pic5_Click()
+    {
+        if (src5 == back) src5 = pic5;
+        else src5 = back;
+    }
+    public void Pic6_Click()
+    {
+        if (src6 == back) src6 = pic6;
+        else src6 = back;
+    }
+    public void Pic7_Click()
+    {
+        if (src7 == back) src7 = pic7;
+        else src7 = back;
+    }
+    public void Pic8_Click()
+    {
+        if (src8 == back) src8 = pic8;
+        else src8 = back;
+    }
+}

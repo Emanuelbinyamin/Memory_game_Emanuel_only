@@ -1,0 +1,177 @@
+﻿@page "/V2"
+<title>Memory Game</title>
+<div class="upper">
+    <img src="@src1" alt="Sympsons1" @onclick="(() => Pic_Click(1))">
+    <img src="@src2" alt="Sympsons2" @onclick="(() => Pic_Click(2))">
+    <img src="@src3" alt="Sympsons3" @onclick="(() => Pic_Click(3))">
+    <img src="@src4" alt="Sympsons4" @onclick="(() => Pic_Click(4))">
+</div>
+<hr />
+<div class="lower">
+    <img src="@src5" alt="Sympsons5" @onclick="(() => Pic_Click(5))">
+    <img src="@src6" alt="Sympsons6" @onclick="(() => Pic_Click(6))">
+    <img src="@src7" alt="Sympsons7" @onclick="(() => Pic_Click(7))">
+    <img src="@src8" alt="Sympsons8" @onclick="(() => Pic_Click(8))">
+</div>
+@code {
+
+    private string back = "images/backpic1.jpg";
+
+    private string pic1 = "images/sympson1big.jpg";
+    private string pic2 = "images/sympson2big.jpg";
+    private string pic3 = "images/sympson4big.jpg";
+    private string pic4 = "images/sympson5big.jpg";
+
+
+    private string src1;
+    private string src2;
+    private string src3;
+    private string src4;
+    private string src5;
+    private string src6;
+    private string src7;
+    private string src8;
+
+    private bool isFirst = true;
+    private int prevCard;
+
+    protected override void OnInitialized()
+    {
+        src1 = back;
+        src2 = back;
+        src3 = back;
+        src4 = back;
+        src5 = back;
+        src6 = back;
+        src7 = back;
+        src8 = back;
+    }
+
+    public void Pic_Click(int k)
+    {
+        if (isFirst)
+            prevCard = k;
+
+        switch (k)
+        {
+            case 1:
+                {
+                    if (src1 == back)
+                        src1 = pic1;
+                    break;
+                }
+            case 2:
+                {
+                    if (src2 == back)
+                        src2 = pic1;
+                    break;
+                }
+            case 3:
+                {
+                    if (src3 == back)
+                        src3 = pic2;
+                    break;
+                }
+            case 4:
+                {
+                    if (src4 == back)
+                        src4 = pic2;
+                    break;
+                }
+            case 5:
+                {
+                    if (src5 == back)
+                        src5 = pic3;
+                    break;
+                }
+            case 6:
+                {
+                    if (src6 == back)
+                        src6 = pic3;
+                    break;
+                }
+            case 7:
+                {
+                    if (src7 == back)
+                        src7 = pic4;
+                    break;
+                }
+            case 8:
+                {
+                    if (src8 == back)
+                        src8 = pic4;
+                    break;
+                }
+
+        }
+
+        if (!isFirst)
+            Task.Run(() => Flip(prevCard, k));
+
+        isFirst = !isFirst;
+
+
+
+    }
+
+    public void FlipBack(int k)
+    {
+        //הופכת את הקלף המתאים לקיי
+        switch (k)
+        {
+            case 1:
+                {
+                    src1 = back;
+                    break;
+                }
+            case 2:
+                {
+                    src2 = back;
+                    break;
+                }
+            case 3:
+                {
+                    src3 = back;
+                    break;
+                }
+            case 4:
+                {
+                    src4 = back;
+                    break;
+                }
+            case 5:
+                {
+                    src5 = back;
+                    break;
+                }
+            case 6:
+                {
+                    src6 = back;
+                    break;
+                }
+            case 7:
+                {
+                    src7 = back;
+                    break;
+                }
+            case 8:
+                {
+                    src8 = back;
+                    break;
+                }
+
+        }
+
+    }
+    public async void Flip(int k1, int k2)
+    {
+        Thread.Sleep(1000);//משעה למשך 1000 מילי שניות
+
+        FlipBack(k1);
+        FlipBack(k2);
+
+        await InvokeAsync(StateHasChanged);//html-טוען מחדש את החלק של
+
+    }
+}
+
